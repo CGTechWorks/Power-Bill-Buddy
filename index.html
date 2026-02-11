@@ -1,0 +1,217 @@
+<!-- This is a power "explainer"/calculator that will help people understand their electricity bill.-->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Power Bill Buddy</title>
+
+        <style>
+            body {
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                background: linear-gradient(135deg, #eef2f7, #dce3f0);
+                display: flex;
+                justify-content: center;
+                padding: 40px 20px;
+            }
+
+            .container {
+                background: white;
+                max-width: 600px;
+                width: 100%;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            }
+
+            h1 {
+                margin-top: 0;
+            }
+
+            input, button {
+                padding: 8px;
+                margin-top: 6px;
+            }
+
+            button {
+                background: #4f6ef7;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:hover{
+                background: #3c55d1;
+            }
+
+            .footer{
+                margin-top: 30px;
+                font-size: 0.85rem;
+                color: #666;
+            }
+
+            .footer a {
+                color: #4f6ef7;
+                text-decoration: none;
+            }
+
+            .footer {
+                margin-top: 40px;
+                font-size: 0.85rem;
+                opacity: 0.7;
+            }
+
+            .footer a {
+                color: #6fa8ff;
+                text-decoration: none;
+            }
+
+            .footer a:hover {
+                text-decoration:underline;
+            }
+
+        </style>
+    </head>
+
+
+    <body>
+        <div class="container">
+        <h1>Power Bill Buddy</h1>
+        <p>
+           Enter your monthly electricity usage (in kWh) to see what it really means in everyday terms.
+        </p>
+
+        <p>
+        You can usually find this number on your power bill near “Total Usage” or “Energy Used.”
+        </p>
+
+        <section>
+        <form>
+            <div>
+                <label for="monthly-kwh">
+                    Monthly electricity usage (kWh):
+                </label>
+                <input
+                type="number"
+                id="monthly-kwh"
+                name="monthly-kwh"
+                placeholder="e.g. 900"
+                min="0"
+                step="any"
+                required
+                />
+            </div>
+
+            <div>
+                <label for="days-in-month">
+                    Days in Month (optional):
+                </label>
+                <input
+                type="number"
+                id="days-in-month"
+                name="days-in-month"
+                placeholder="30"
+                min="28"
+                max="31"
+                />
+            </div>
+
+            <button type="submit">
+                Convert
+            </button>
+        </form>
+        </section>
+
+        <section id="results">
+            <h2>Your usage could be compared to...</h2>
+
+            <p>
+                Enter your information above and click "Convert" to see the results.
+            </p>
+        </section>
+
+        <script>
+            //This script controls the behavior of the page.
+
+            //Get reference to form element
+            const form = document.querySelector("form");
+
+            //Listen for form being submitted
+            form.addEventListener("submit", function (event) {
+                //Page won't refresh
+                event.preventDefault();
+
+                //Read values from DOM
+                const monthlyKwh = Number(
+                    document.getElementById("monthly-kwh").value
+            );
+
+                const daysInMonth = Number(
+                    document.getElementById("days-in-month").value || 30
+            );
+                //Days to hours conversion
+                const hoursInMonth = daysInMonth * 24;
+
+                //kWh to average watts conversion
+                const averageWatts = (monthlyKwh * 1000) / hoursInMonth;
+                
+                //Get reference to results section
+                const resultsSection = document.getElementById("results");
+
+                //Make scale comparison
+                const kwhPerDay = monthlyKwh / daysInMonth;
+
+                let usageBand;
+                let bandMessage;
+
+                if (kwhPerDay < 10) {
+                    usageBand = "low";
+                    bandMessage = "This level of usage is typically seen in small households or homes with minimal electricity demand.";
+                } else if (kwhPerDay < 25) {
+                    usageBand = "moderate";
+                    bandMessage = "This is a fairly typical daily usage for many households with standard appliances and occasional heating or cooling.";
+
+                } else if (kwhPerDay < 50) {
+                    usageBand = "high";
+                    bandMessage = "Usage at this level often reflects regular heating or cooling systems running along with normal household appliances.";
+
+                } else {
+                    usageBand = "extreme";
+                    bandMessage = "This is a high level of daily electricity use, and usually involves major systems running frequently, such as electric heating, heavy cooling, or large equipment.";
+                }
+
+                //Display calculated avg watts
+                resultsSection.innerHTML = `
+                <h2>What your usage means</h2>
+                <p>
+                    Your home uses about <strong>${kwhPerDay.toFixed(1)} kWh per day</strong>.
+                </p>
+
+                <p>
+                    If spread evenly over the day, that's about <strong>${averageWatts.toFixed(0)} watts</strong> at any given moment.
+                </p>
+                <p>
+                    <strong>Usage level:</strong> ${usageBand.toUpperCase()}
+                </p>
+                <p>
+                    ${bandMessage}
+                </p>
+            `});
+        </script>
+
+        <div class="footer">
+            <p>
+            Built by CGTechWorks.
+            <a href="https://github.com/CGTechWorks" target="_blank">GitHub</a>
+            </p>
+
+            <p>
+                If this tool was helpful, you can support future tools <a href="https://ko-fi.com/cgtechworks" target="_blank">here</a>.
+            </p>
+
+        </div>
+        </div>
+    </body>
+</html>
