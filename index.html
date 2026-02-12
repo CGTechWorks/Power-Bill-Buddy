@@ -31,8 +31,10 @@
             }
 
             input, button {
-                padding: 8px;
-                margin-top: 6px;
+                padding: 10px;
+                margin-top: 8px;
+                width: 100%;
+                box-sizing: border-box;
             }
 
             button {
@@ -71,6 +73,21 @@
 
             .footer a:hover {
                 text-decoration:underline;
+            }
+
+            @media (max-width: 600px) {
+                body{
+                    padding: 20px 12px;
+                }
+
+            .container {
+                padding:20px;
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
             }
 
         </style>
